@@ -28,7 +28,7 @@ const SellActionWindow = ({ uid }) => {
     setError("");
 
     try {
-      const response = await axios.post("http://localhost:3002/newOrder", {
+      const response = await axios.post("https://zerodha-clone-project-trzx.onrender.com/newOrder", {
         name: uid,
         qty: stockQuantity,
         price: stockPrice,

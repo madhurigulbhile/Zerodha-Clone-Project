@@ -20,130 +20,186 @@ const Button = ({ text, type = "green", to = "#" }) => {
     </Link>
   );
 };
-
 const Funds = () => {
-  // Equity data
-  const equityData = [
-    { label: "Available margin", value: 4043.10, highlight: true },
-    { label: "Used margin", value: 3757.30 },
-    { label: "Available cash", value: 4043.10 },
-    { separator: true },
-    { label: "Opening Balance", value: 4043.10 },
-    { label: "Ledger Balance", value: 3736.40 },
-    { label: "Payin", value: 4064.00 },
-    { label: "SPAN", value: 0.0 },
-    { label: "Delivery margin", value: 0.0 },
-    { label: "Exposure", value: 0.0 },
-    { label: "Options premium", value: 0.0 },
-    { separator: true },
-    { label: "Collateral (Liquid funds)", value: 0.0 },
-    { label: "Collateral (Equity)", value: 0.0 },
-    { label: "Total Collateral", value: 0.0 },
-  ];
-
-  // Commodity data
-  const commodityData = [
-    { label: "Available margin", value: 1200.50, highlight: true },
-    { label: "Used margin", value: 800.0 },
-    { label: "Available cash", value: 1200.50 },
-    { separator: true },
-    { label: "Opening Balance", value: 1200.50 },
-    { label: "Payin", value: 500.0 },
-    { label: "SPAN", value: 0.0 },
-    { label: "Exposure", value: 0.0 },
-    { label: "Collateral (Commodity)", value: 0.0 },
-    { label: "Total Collateral", value: 0.0 },
-  ];
-
-  // Calculate portfolio totals
-  const totalEquity = equityData
-    .filter((item) => typeof item.value === "number")
-    .reduce((sum, item) => sum + item.value, 0);
-
-  const totalCommodity = commodityData
-    .filter((item) => typeof item.value === "number")
-    .reduce((sum, item) => sum + item.value, 0);
-
-  // Inline styles
-  const containerStyle = { padding: "20px", fontFamily: "Arial, sans-serif" };
-  const topStyle = { display: "flex", flexDirection: "column", gap: "15px", marginBottom: "30px" };
-  const totalsStyle = { display: "flex", gap: "20px", flexWrap: "wrap" };
-  const totalCardStyle = {
+  const cardStyle = {
     flex: 1,
-    minWidth: "200px",
-    background: "#f1f1f1",
-    padding: "15px",
-    borderRadius: "8px",
-    textAlign: "center",
-    fontWeight: "bold",
+    border: "1px solid #eee",
+    borderRadius: "6px",
+    padding: "24px",
+    background: "#fff",
   };
-  const rowStyle = { display: "flex", gap: "20px", flexWrap: "wrap" };
-  const colStyle = { flex: 1, minWidth: "280px", background: "#f8f9fa", padding: "20px", borderRadius: "8px" };
-  const tableStyle = { display: "flex", flexDirection: "column", gap: "8px" };
-  const rowDataStyle = { display: "flex", justifyContent: "space-between" };
-  const highlightStyle = { color: "#27ae60", fontWeight: "bold" };
-  const titleStyle = { marginBottom: "15px" };
-  const commodityTitleStyle = { marginBottom: "10px", fontWeight: "bold" };
+
+  const rowStyle = {
+    display: "flex",
+    justifyContent: "space-between",
+    padding: "10px 0",
+    fontSize: "15px",
+    color: "#444",
+  };
+
+  const muted = { color: "#888" };
 
   return (
-    <section style={containerStyle}>
-      {/* Top Actions */}
-      <div style={topStyle}>
-        <p>Instant, zero-cost fund transfers with UPI</p>
-        <div>
-          <Button text="Add funds" type="green" />
-          <Button text="Withdraw" type="blue" />
+    <div style={{ fontFamily: "Inter, Arial, sans-serif", padding: "20px" }}>
+      {/* ===== TOP ACTION BAR ===== */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "flex-end",
+          alignItems: "center",
+          gap: "12px",
+          marginBottom: "20px",
+        }}
+      >
+        <span style={{ color: "#777", fontSize: "14px" }}>
+          Instant, zero-cost fund transfers with UPI
+        </span>
+
+        <button
+          style={{
+            background: "#4caf50",
+            color: "#fff",
+            border: "none",
+            padding: "10px 16px",
+            borderRadius: "4px",
+            cursor: "pointer",
+            fontSize: "14px",
+          }}
+        >
+          Add funds
+        </button>
+
+        <button
+          style={{
+            background: "#4285f4",
+            color: "#fff",
+            border: "none",
+            padding: "10px 16px",
+            borderRadius: "4px",
+            cursor: "pointer",
+            fontSize: "14px",
+          }}
+        >
+          Withdraw
+        </button>
+      </div>
+
+      {/* ===== EQUITY + COMMODITY ===== */}
+      <div style={{ display: "flex", gap: "24px" }}>
+        {/* ================= EQUITY ================= */}
+        <div style={cardStyle}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              marginBottom: "20px",
+            }}
+          >
+            <h3 style={{ margin: 0 }}>🕒 Equity</h3>
+            <div style={{ fontSize: "14px", color: "#4285f4" }}>
+              ● View statement &nbsp;&nbsp; ℹ Help
+            </div>
+          </div>
+
+          <div style={rowStyle}>
+            <span style={muted}>Available margin</span>
+            <span style={{ fontSize: "26px", color: "#4285f4" }}>
+              1,00,000.00
+            </span>
+          </div>
+
+          <div style={rowStyle}>
+            <span style={muted}>Used margin</span>
+            <span style={{ fontSize: "26px" }}>0.00</span>
+          </div>
+
+          <div style={rowStyle}>
+            <span style={muted}>Available cash</span>
+            <span style={{ fontSize: "26px" }}>1,00,000.00</span>
+          </div>
+          
+
+          <hr style={{ border: "none", borderTop: "1px solid #eee" }} />
+            <div style={rowStyle}>
+            <span style={muted}>Opening balance</span>
+            <span style={{ fontSize: "26px" }}>1,00,000.00</span>
+          </div>
+          {[
+           
+             "Ledger Balance",
+            "Payin",
+            "Payout",
+            "SPAN",
+            "Delivery margin",
+            "Exposure",
+            "Options premium",
+            "Collateral (Liquid funds)",
+            "Collateral (Equity)",
+            "Total Collateral",
+          ].map((label, i) => (
+            <div key={i} style={rowStyle}>
+              <span style={muted}>{label}</span>
+              <span>0.00</span>
+            </div>
+          ))}
+        </div>
+
+        {/* ================= COMMODITY ================= */}
+        <div style={cardStyle}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              marginBottom: "20px",
+            }}
+          >
+            <h3 style={{ margin: 0 }}>⭕ Commodity</h3>
+            <div style={{ fontSize: "14px", color: "#4285f4" }}>
+              ● View statement &nbsp;&nbsp; ℹ Help
+            </div>
+          </div>
+
+          <div style={rowStyle}>
+            <span style={muted}>Available margin</span>
+            <span style={{ fontSize: "26px", color: "#4285f4" }}>
+              50,000.00
+            </span>
+          </div>
+
+          <div style={rowStyle}>
+            <span style={muted}>Used margin</span>
+            <span style={{ fontSize: "26px" }}>0.00</span>
+          </div>
+
+          <div style={rowStyle}>
+            <span style={muted}>Available cash</span>
+            <span style={{ fontSize: "26px" }}>50,000.00</span>
+          </div>
+
+          <hr style={{ border: "none", borderTop: "1px solid #eee" }} />
+            <div style={rowStyle}>
+            <span style={muted}>Opening balance</span>
+            <span style={{ fontSize: "26px" }}>50,000.00</span>
+          </div>
+          {[
+            "Payin",
+            "Payout",
+            "SPAN",
+            "Delivery margin",
+            "Exposure",
+            "Options premium",
+          ].map((label, i) => (
+            <div key={i} style={rowStyle}>
+              <span style={muted}>{label}</span>
+              <span>0.00</span>
+            </div>
+          ))}
         </div>
       </div>
-
-      {/* Portfolio Totals */}
-      <div style={totalsStyle}>
-        <div style={totalCardStyle}>Equity Total: ₹{totalEquity.toFixed(2)}</div>
-        <div style={totalCardStyle}>Commodity Total: ₹{totalCommodity.toFixed(2)}</div>
-      </div>
-
-      {/* Equity & Commodity Columns */}
-      <div style={rowStyle}>
-        {/* Equity Column */}
-        <article style={colStyle}>
-          <h3 style={titleStyle}>Equity</h3>
-          <div style={tableStyle}>
-            {equityData.map((item, index) =>
-              item.separator ? (
-                <hr key={index} />
-              ) : (
-                <div style={rowDataStyle} key={index}>
-                  <p>{item.label}</p>
-                  <p style={item.highlight ? highlightStyle : {}}>{item.value.toFixed ? item.value.toFixed(2) : item.value}</p>
-                </div>
-              )
-            )}
-          </div>
-        </article>
-
-        {/* Commodity Column */}
-        <article style={colStyle}>
-          <h3 style={commodityTitleStyle}>Commodity</h3>
-          <div style={tableStyle}>
-            {commodityData.map((item, index) =>
-              item.separator ? (
-                <hr key={index} />
-              ) : (
-                <div style={rowDataStyle} key={index}>
-                  <p>{item.label}</p>
-                  <p style={item.highlight ? highlightStyle : {}}>{item.value.toFixed ? item.value.toFixed(2) : item.value}</p>
-                </div>
-              )
-            )}
-          </div>
-          <div style={{ marginTop: "15px", textAlign: "center" }}>
-            <Button text="Open Account" type="blue" />
-          </div>
-        </article>
-      </div>
-    </section>
+    </div>
   );
 };
 
 export default Funds;
+
 

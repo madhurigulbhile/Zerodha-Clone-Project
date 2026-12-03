@@ -1,0 +1,126 @@
+/* ===== Global ===== */
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f5f6f8;
+  color: #222;
+}
+
+.dashboard {
+  padding: 24px 40px;
+}
+
+/* ===== Header ===== */
+.dashboard h1 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+/* ===== Cards ===== */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.big-number {
+  font-size: 36px;
+  font-weight: 600;
+}
+
+.sub-text {
+  font-size: 13px;
+  color: #888;
+}
+
+/* ===== Layout ===== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.grid-2-equal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* ===== Holdings ===== */
+.holdings-pl {
+  font-size: 32px;
+  font-weight: 600;
+  color: #4caf50;
+}
+
+.holdings-percent {
+  font-size: 14px;
+  color: #4caf50;
+  margin-left: 8px;
+}
+
+.holdings-meta {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 16px;
+}
+
+/* ===== Invite Card ===== */
+.invite {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.invite p:first-child {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.invite p:last-child {
+  font-size: 13px;
+  color: #777;
+}
+
+/* ===== Charts Section ===== */
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* ===== Positions ===== */
+.positions {
+  font-size: 13px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .dashboard {
+    padding: 16px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-2-equal {
+    grid-template-columns: 1fr;
+  }
+}

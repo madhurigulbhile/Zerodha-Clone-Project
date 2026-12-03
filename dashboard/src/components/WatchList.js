@@ -135,9 +135,9 @@ const WatchListActions = ({ uid }) => {
   const handleBuyClick = () => {
     generalContext.openBuyWindow(uid);
   };
-const handleSellClick = () => {
-  generalContext.openSellWindow(uid);
-};
+  const handleSellClick = () => {
+    generalContext.openSellWindow(uid);
+  };
 
   return (
     <span className="actions">
@@ -152,14 +152,14 @@ const handleSellClick = () => {
           <button className="buy">Buy</button>
         </Tooltip>
         <Tooltip
-  title="Sell (S)"
-  placement="top"
-  arrow
-  TransitionComponent={Grow}
->
-  <button className="sell" onClick={handleSellClick}>Sell</button>
-</Tooltip>
-    
+          title="Sell (S)"
+          placement="top"
+          arrow
+          TransitionComponent={Grow}
+        >
+          <button className="sell" onClick={handleSellClick}>Sell</button>
+        </Tooltip>
+
         <Tooltip
           title="Analytics (A)"
           placement="top"

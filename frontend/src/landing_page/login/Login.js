@@ -37,7 +37,7 @@ const Login = () => {
       localStorage.setItem("user", JSON.stringify(data.user));
 
       // Redirect to dashboard app
-      window.location.href = "http://localhost:3001/dashboard";
+      window.location.href = "https://zerodha-clone-project-theta.vercel.app/dashboard";
     } catch (err) {
       setError(err.message);
     } finally {

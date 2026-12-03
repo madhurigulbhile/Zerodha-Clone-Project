@@ -42,7 +42,7 @@ const handleSubmit = async (e) => {
     localStorage.setItem("user", JSON.stringify(data.user));
 
     // 🚀 HARD REDIRECT to dashboard app
-    window.location.href = "http://localhost:3001/dashboard";
+    window.location.href = "https://zerodha-clone-project-theta.vercel.app/dashboard";
 
   } catch (err) {
     setError(err.message);

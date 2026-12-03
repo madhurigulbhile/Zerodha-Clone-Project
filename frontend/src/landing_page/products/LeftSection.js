@@ -19,7 +19,7 @@ function LeftSection({
           <h1>{productName}</h1>
           <p>{productDesription}</p>
           <div>
-            <a href={"http://localhost:3001/"}>Try Demo</a>
+            <a href={"https://zerodha-clone-project-theta.vercel.app/"}>Try Demo</a>
             <a href={"https://zerodha.com/products/kite"} style={{ marginLeft: "50px" }}>
               Learn More
             </a>
