@@ -26,7 +26,7 @@ const handleSubmit = async (e) => {
   setError("");
 
   try {
-    const response = await fetch("http://localhost:3002/signup", {
+    const response = await fetch("https://zerodha-clone-project-trzx.onrender.com/signup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),

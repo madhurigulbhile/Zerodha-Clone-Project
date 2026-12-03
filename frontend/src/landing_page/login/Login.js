@@ -18,7 +18,7 @@ const Login = () => {
       setLoading(true);
       setError("");
 
-      const response = await fetch("http://localhost:3002/login", {
+      const response = await fetch("https://zerodha-clone-project-trzx.onrender.com/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
