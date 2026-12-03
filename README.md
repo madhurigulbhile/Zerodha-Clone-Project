@@ -106,7 +106,7 @@ ZERODHA CLONE
 
 | Landing page | Signup page |
 |---|---|
-| ![Landing page](img/frontend1.png) | ![Signup](img/Signup.png) |
+| ![Landing page](img/Landing.png) | ![Signup](img/Signup.png) |
 
 | Dashboard | Holdings |
 |---|---|
