@@ -31,11 +31,11 @@ function Stats() {
         <div className="col-6 p-4">
           <img src="media/images/awards.png" style={{ width: "90%" }} />
           <div className="text-center">
-            <a href="" className="mx-5" style={{ textDecoration: "none" }}>
+            <a href="/products" className="mx-5" style={{ textDecoration: "none" }}>
               Explore our products{" "}
               <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
             </a>
-            <a href="" style={{ textDecoration: "none" }}>
+            <a href="http://localhost:3001/" style={{ textDecoration: "none" }}>
               Try Kite demo{" "}
               <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
             </a>

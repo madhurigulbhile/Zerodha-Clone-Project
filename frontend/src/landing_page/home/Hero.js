@@ -18,8 +18,9 @@ function Hero() {
           className="p-2 btn btn-primary fs-5 mb-5"
           style={{ width: "20%", margin: "0 auto" }}
         >
-          Sign up for free
+          <a href="http://localhost:3000/signup" className="text-white">Sign up for free</a>
         </button>
+
       </div>
     </div>
   );
